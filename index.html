@@ -3,6 +3,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -17,23 +18,58 @@
 
     <style>
 
-        /* Articles button */
+        /* Consistent sizing */
 
-        .articles-button {
+        :root {
+            --content-width: 460px;
+            --accent: #8ecbff;
+            --text-color: #b8ddff;
+            --corner-radius: 12px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        #work.work {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 24px;
+
+            width: calc(100% - 32px);
+            max-width: var(--content-width);
+            margin: 0 auto 40px;
+            padding: 0;
+        }
+
+        #work > section {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        /* Articles and link buttons */
+
+        #work .articles-button {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
 
-            width: fit-content;
-            min-width: 150px;
-            margin: 0 auto 28px;
-            padding: 12px 20px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            height: 48px;
+            margin: 0;
+            padding: 0 20px;
 
-            color: #b8ddff;
+            color: var(--text-color);
             background: rgba(142, 203, 255, 0.07);
             border: 1px solid rgba(142, 203, 255, 0.35);
-            border-radius: 12px;
+            border-radius: var(--corner-radius);
 
             font-size: 14px;
             letter-spacing: 0.06em;
@@ -43,7 +79,7 @@
                         transform 0.2s ease;
         }
 
-        .articles-button:hover {
+        #work .articles-button:hover {
             background: rgba(142, 203, 255, 0.16);
             transform: translateY(-2px);
         }
@@ -57,52 +93,68 @@
         }
 
 
-        /* Featured SoundCloud track */
+        /* SoundCloud players */
 
-        .featured-track {
-            margin-bottom: 32px;
+        #work .soundcloud-player {
+            display: block;
+
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+
+            height: 166px;
+            min-height: 166px;
+            max-height: 166px;
+
+            margin: 0;
+            padding: 0;
+
+            border: 0;
+            border-radius: var(--corner-radius);
         }
 
-        .featured-track .soundcloud-player {
-            display: block;
-            width: 100%;
-            border-radius: 12px;
+        #work .soundcloud-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
 
 
         /* Music video */
 
-        .video-section {
+        #work .video-section {
             width: 100%;
-            max-width: 460px;
-            margin: 0 auto 36px;
+            max-width: 100%;
+            margin: 0;
         }
 
         .video-heading {
             display: flex;
             align-items: center;
             gap: 8px;
+
             margin-bottom: 12px;
 
-            color: #b8ddff;
+            color: var(--text-color);
             font-size: 13px;
             letter-spacing: 0.08em;
             text-transform: lowercase;
         }
 
         .video-symbol {
-            color: #8ecbff;
+            color: var(--accent);
         }
 
-        .video-thumbnail {
+        #work .video-thumbnail {
             position: relative;
             display: block;
             overflow: hidden;
 
             width: 100%;
+            max-width: 100%;
             aspect-ratio: 16 / 9;
-            border-radius: 14px;
 
+            border-radius: var(--corner-radius);
             background: #101827;
             border: 1px solid rgba(142, 203, 255, 0.2);
 
@@ -112,14 +164,14 @@
 
         .video-thumbnail:hover {
             transform: translateY(-3px);
-            border-color: #8ecbff;
+            border-color: var(--accent);
         }
 
         .video-thumbnail img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            display: block;
         }
 
         .play-button {
@@ -148,46 +200,25 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+
             margin-top: 10px;
 
-            color: #b8ddff;
+            color: var(--text-color);
             font-size: 12px;
             letter-spacing: 0.04em;
         }
 
         .video-caption-detail {
-            color: #8ecbff;
+            color: var(--accent);
             opacity: 0.7;
         }
 
 
-        /* Remaining SoundCloud players */
+        /* Keyboard accessibility */
 
-        .soundcloud-list {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .soundcloud-list .soundcloud-player {
-            display: block;
-            width: 100%;
-            border-radius: 12px;
-        }
-
-
-        /* Mobile */
-
-        @media (max-width: 600px) {
-
-            .video-section {
-                max-width: 100%;
-            }
-
-            .articles-button {
-                padding: 11px 18px;
-            }
-
+        #work a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
         }
 
     </style>
@@ -212,6 +243,27 @@
     <main id="work" class="work">
 
 
+        <!-- NEWEST SOUNDCLOUD TRACK -->
+
+        <section
+            class="featured-track"
+            aria-label="Latest music"
+        >
+
+            <iframe
+                class="soundcloud-player"
+                title="Latest track by jefach1ca"
+                width="100%"
+                height="166"
+                scrolling="no"
+                frameborder="0"
+                allow="autoplay"
+                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fjefachica%2Freggaeton_2&amp;color=%238ecbff&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false">
+            </iframe>
+
+        </section>
+
+
         <!-- ARTICLES -->
 
         <a
@@ -226,13 +278,9 @@
         </a>
 
 
-
         <!-- ISOTHERM -->
 
-        <section
-            class="featured-track"
-            aria-label="Latest music"
-        >
+        <section aria-label="Isotherm">
 
             <iframe
                 class="soundcloud-player"
@@ -243,11 +291,10 @@
                 frameborder="0"
                 allow="autoplay"
                 loading="lazy"
-                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fjefachica%2Fisotherm&color=%238ecbff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false">
+                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fjefachica%2Fisotherm&amp;color=%238ecbff&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false">
             </iframe>
 
         </section>
-
 
 
         <!-- MUSIC VIDEO: GENTE EXTRAÑA -->
@@ -293,7 +340,6 @@
         </section>
 
 
-
         <!-- REMAINING SOUNDCLOUD MUSIC -->
 
         <section
@@ -313,9 +359,8 @@
                 frameborder="0"
                 allow="autoplay"
                 loading="lazy"
-                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fjefachica%2Fsolita-la-half-human-m4mb0&color=%238ecbff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false">
+                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fjefachica%2Fsolita-la-half-human-m4mb0&amp;color=%238ecbff&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false">
             </iframe>
-
 
 
             <!-- Pigshine Export -->
@@ -329,9 +374,8 @@
                 frameborder="0"
                 allow="autoplay"
                 loading="lazy"
-                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fjefachica%2Fpigshineexport&color=%238ecbff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false">
+                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fjefachica%2Fpigshineexport&amp;color=%238ecbff&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false">
             </iframe>
-
 
 
             <!-- Selected Track 2 -->
@@ -345,9 +389,8 @@
                 frameborder="0"
                 allow="autoplay"
                 loading="lazy"
-                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fjefachica%2F0rvarxt2ckul&color=%238ecbff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false">
+                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fjefachica%2F0rvarxt2ckul&amp;color=%238ecbff&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false">
             </iframe>
-
 
 
             <!-- Bellakeo Test 2 -->
@@ -361,18 +404,17 @@
                 frameborder="0"
                 allow="autoplay"
                 loading="lazy"
-                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fjefachica%2Fbellakeo1-test-2&color=%238ecbff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false">
+                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fjefachica%2Fbellakeo1-test-2&amp;color=%238ecbff&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false">
             </iframe>
 
-
         </section>
-
 
     </main>
 
 </body>
 
 </html>
+
 
 
 
